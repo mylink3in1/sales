@@ -64,6 +64,78 @@ table{font-variant-numeric:tabular-nums}
 input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
 @media(max-width:600px){.row h1{width:100%}.card{padding:16px}.sel{width:80px}}
 </style>
+
+<style>
+/* Pilihan palet warna sahaja — tiada imej atau karakter ditambah. */
+:root{
+  --page-glow:#2a3f8733;
+  --row-bg:linear-gradient(125deg,#0f1630,#223269 60%,#31499a);
+  --total-bg:radial-gradient(500px 220px at 90% 0,#d8ab5040,transparent),linear-gradient(135deg,#0f1630,#263873);
+  --table-head:#17234d;
+  --theme-focus:var(--gold);
+}
+body{background:radial-gradient(1200px 500px at 50% -10%,var(--page-glow),transparent),var(--bg)}
+.row{background:var(--row-bg)}
+.card:has(#total){background:var(--total-bg)}
+#harian tr:first-child th{background:var(--table-head)}
+input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
+.theme-control{display:flex;align-items:center;gap:6px;color:#eeebeb;font-size:12px;font-weight:700;white-space:nowrap}
+.theme-control select{min-width:128px;cursor:pointer}
+:root[data-palette="onepiece"]{
+ --bg:#eaf4f8;--card:#fff;--ink:#102c43;--line:#c8dce7;--main:#176b9a;--on:#fff;
+ --gold:#e34b3b;--soft:#eff7fb;--aktif:#ffe5df;--muda:#547286;
+ --page-glow:#1689bd38;--row-bg:linear-gradient(125deg,#073b5b,#126b91 62%,#d94a3c);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#e34b3b40,transparent),linear-gradient(135deg,#073b5b,#176b9a);
+ --table-head:#073b5b;--theme-focus:#e34b3b
+}
+:root[data-palette="doraemon"]{
+ --bg:#eaf5ff;--card:#fff;--ink:#123b68;--line:#c8def5;--main:#1684d8;--on:#fff;
+ --gold:#e94355;--soft:#f1f8ff;--aktif:#ffe8eb;--muda:#54799e;
+ --page-glow:#1684d838;--row-bg:linear-gradient(125deg,#0756a3,#1684d8 65%,#55b9ef);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#e9435540,transparent),linear-gradient(135deg,#0756a3,#1684d8);
+ --table-head:#0756a3;--theme-focus:#e94355
+}
+:root[data-palette="dragonball"]{
+ --bg:#fff4e8;--card:#fff;--ink:#482a16;--line:#f0d4b7;--main:#e87518;--on:#fff;
+ --gold:#f4b52c;--soft:#fff8ef;--aktif:#ffedc7;--muda:#9a6843;
+ --page-glow:#ef8a2738;--row-bg:linear-gradient(125deg,#8f310d,#df6415 62%,#f2ad27);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#f4b52c55,transparent),linear-gradient(135deg,#8f310d,#df6415);
+ --table-head:#8f310d;--theme-focus:#f4b52c
+}
+:root[data-palette="shinchan"]{
+ --bg:#fff0ef;--card:#fff;--ink:#421c22;--line:#f1cbd0;--main:#d9364b;--on:#fff;
+ --gold:#f2bd35;--soft:#fff6f5;--aktif:#fff0c9;--muda:#98616a;
+ --page-glow:#e43d5338;--row-bg:linear-gradient(125deg,#7d1528,#c6283d 62%,#ed6b48);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#f2bd3550,transparent),linear-gradient(135deg,#7d1528,#c6283d);
+ --table-head:#7d1528;--theme-focus:#f2bd35
+}
+:root[data-palette="naruto"]{
+ --bg:#fff3e9;--card:#fff;--ink:#382317;--line:#eed3bf;--main:#e56b19;--on:#fff;
+ --gold:#252b36;--soft:#fff8f1;--aktif:#ffe6d2;--muda:#916c55;
+ --page-glow:#ed791f38;--row-bg:linear-gradient(125deg,#29232a,#a94416 58%,#ed791f);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#252b3640,transparent),linear-gradient(135deg,#29232a,#a94416);
+ --table-head:#29232a;--theme-focus:#ed791f
+}
+:root[data-palette="frieren"]{
+ --bg:#f2f0fb;--card:#fff;--ink:#292746;--line:#dcd8f0;--main:#7772bd;--on:#fff;
+ --gold:#a9a5e8;--soft:#f8f7ff;--aktif:#eeebff;--muda:#777394;
+ --page-glow:#9189d838;--row-bg:linear-gradient(125deg,#34345e,#6667a8 62%,#a8a3dc);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#a9a5e850,transparent),linear-gradient(135deg,#34345e,#6667a8);
+ --table-head:#34345e;--theme-focus:#a9a5e8
+}
+:root[data-palette="jujutsu"]{
+ --bg:#f0edf8;--card:#fff;--ink:#211a35;--line:#d8cfea;--main:#7043a8;--on:#fff;
+ --gold:#b18ae8;--soft:#f7f3fc;--aktif:#eee3fb;--muda:#75658d;
+ --page-glow:#7742b638;--row-bg:linear-gradient(125deg,#171326,#40256b 58%,#7542a8);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#b18ae850,transparent),linear-gradient(135deg,#171326,#40256b);
+ --table-head:#171326;--theme-focus:#b18ae8
+}
+@media(max-width:600px){
+ .theme-control{width:100%;justify-content:flex-start}
+ .theme-control select{flex:1}
+}
+</style>
+
 </head>
 <body>
 <form id="login" class="card">
@@ -74,7 +146,7 @@ input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appeara
 <p id="msg" role="alert"></p>
 </form>
 <div id="app" class="wrap" hidden>
-<div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span></div>
+<div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><label class="theme-control"> <select id="tema" aria-label="Pilihan warna tema"><option value="original">TEMA1 </option><option value="onepiece">TEMA2</option><option value="doraemon">TEMA3</option><option value="dragonball">TEMA4</option><option value="shinchan">TEMA5</option><option value="naruto">TEMA6</option><option value="frieren">TEMA7</option><option value="jujutsu">TEMA8</option></select></label><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span></div>
 <div class="card"><h2>DAILY REPORT  </h2><table id="harian"></table></div>
 <div class="card grid"><label>Sales 3 kilang (sebulan)<input type="number" min="0" id="k3"></label><label>Customer rekomen (sebulan)<input type="number" min="0" id="rek"></label><label>Calling (sebulan)<input type="number" min="0" id="call"></label><label>Bonus resit 5 hari<select id="cara"><option value="1">Sekali sebulan</option><option value="0">Setiap 5 hari (berulang)</option></select></label></div>
 <div class="card"> HIT BONUS BULAN INI<div id="total"></div><table id="pecah"></table></div>
@@ -165,6 +237,7 @@ $("harian").onkeydown=e=>{
 };
 $("outlet").onchange=()=>{isi();kira()};
 $("bln").onchange=()=>{if(!$("bln").value)return;hantar();tukarBulan()};
+$("tema").onchange=()=>{const v=$("tema").value;if(v==="original")delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=v};
 $("keluar").onclick=async()=>{await hantar();await auth.signOut()};
 </script>
 </body>
