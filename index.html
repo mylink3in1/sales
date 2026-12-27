@@ -76,7 +76,7 @@ input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appeara
 <div id="app" class="wrap" hidden>
 <div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span></div>
 <div class="card"><h2>DAILY REPORT  </h2><table id="harian"></table></div>
-<div class="card grid"><label>Sales 3 kilang (TOTAL)<input type="number" min="0" id="k3"></label><label>Customer rekomen (TOTAL)<input type="number" min="0" id="rek"></label><label>Calling (TOTAL)<input type="number" min="0" id="call"></label><label>Bonus resit 5 hari<select id="cara"><option value="1">Sekali sebulan</option><option value="0">Setiap 5 hari (berulang)</option></select></label></div>
+<div class="card grid"><label>Sales 3 kilang (sebulan)<input type="number" min="0" id="k3"></label><label>Customer rekomen (sebulan)<input type="number" min="0" id="rek"></label><label>Calling (sebulan)<input type="number" min="0" id="call"></label><label>Bonus resit 5 hari<select id="cara"><option value="1">Sekali sebulan</option><option value="0">Setiap 5 hari (berulang)</option></select></label></div>
 <div class="card"> HIT BONUS BULAN INI<div id="total"></div><table id="pecah"></table></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -144,7 +144,7 @@ function kira(){
   tahap.forEach(([had,rm],i)=>{baki+=kiraan[i];const n=Math.floor(baki/5);if(n&&!(sekali&&resit)){resit+=(sekali?1:n)*rm}baki%=sekali?1e9:5});
   const baris=[["Resit 5 hari",tahap.map((x,i)=>x[0]+": "+kiraan[i]+" hari").join(", "),resit],["Active",aktif+" / "+hari.length+" hari capai 100",aktif===hari.length?100:0]];
   TIER.forEach(([k,t,l])=>{const c=l.filter(x=>T[k]>=x[0]).pop(),n=l.find(x=>T[k]<x[0]);baris.push([t,fmt(T[k])+(n?", kurang "+fmt(n[0]-T[k])+" untuk RM"+fmt(n[1]):", sasaran penuh"),c?c[1]:0])});
-  baris.push(["Rekomen",num(b.rek)+" customer",num(b.rek)*5]);
+  baris.push(["Rekomen",num(b.rek)+" customer",num(b.rek)*3]);
   baris.push(["Calling",fmt(num(b.call))+" calling × RM2",num(b.call)*2]);
   $("total").textContent="RM "+fmt(baris.reduce((j,x)=>j+x[2],0));
   $("pecah").innerHTML=baris.map(x=>`<tr class="${x[2]?"ok":""}"><th>${x[0]}</th><td>${x[1]}</td><td>RM ${fmt(x[2])}</td></tr>`).join("");
