@@ -144,7 +144,7 @@ function kira(){
   tahap.forEach(([had,rm],i)=>{baki+=kiraan[i];const n=Math.floor(baki/5);if(n&&!(sekali&&resit)){resit+=(sekali?1:n)*rm}baki%=sekali?1e9:5});
   const baris=[["Resit 5 hari",tahap.map((x,i)=>x[0]+": "+kiraan[i]+" hari").join(", "),resit],["Active",aktif+" / "+hari.length+" hari capai 100",aktif===hari.length?100:0]];
   TIER.forEach(([k,t,l])=>{const c=l.filter(x=>T[k]>=x[0]).pop(),n=l.find(x=>T[k]<x[0]);baris.push([t,fmt(T[k])+(n?", kurang "+fmt(n[0]-T[k])+" untuk RM"+fmt(n[1]):", sasaran penuh"),c?c[1]:0])});
-  baris.push(["Rekomen",num(b.rek)+" customer",num(b.rek)*3]);
+  baris.push(["Rekomen",num(b.rek)+" customer × RM3",num(b.rek)*3]);
   baris.push(["Calling",fmt(num(b.call))+" calling × RM2",num(b.call)*2]);
   $("total").textContent="RM "+fmt(baris.reduce((j,x)=>j+x[2],0));
   $("pecah").innerHTML=baris.map(x=>`<tr class="${x[2]?"ok":""}"><th>${x[0]}</th><td>${x[1]}</td><td>RM ${fmt(x[2])}</td></tr>`).join("");
