@@ -148,7 +148,7 @@ input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
 <div id="app" class="wrap" hidden>
 <div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><label class="theme-control"> <select id="tema" aria-label="Pilihan warna tema"><option value="original">TEMA1 </option><option value="onepiece">TEMA2</option><option value="doraemon">TEMA3</option><option value="dragonball">TEMA4</option><option value="shinchan">TEMA5</option><option value="naruto">TEMA6</option><option value="frieren">TEMA7</option><option value="jujutsu">TEMA8</option></select></label><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span></div>
 <div class="card"><h2>DAILY REPORT  </h2><table id="harian"></table></div>
-<div class="card grid"><label>Sales 3 kilang (sebulan)<input type="number" min="0" id="k3"></label><label>Customer rekomen (sebulan)<input type="number" min="0" id="rek"></label><label>Calling (sebulan)<input type="number" min="0" id="call"></label><label>Bonus resit 1x5 hari<select id="cara"><option value="1">Sekali sebulan</option><option value="0">Setiap 5 hari (berulang)</option></select></label></div>
+<div class="card grid"><label>Sales 3 kilang (sebulan)<input type="number" min="0" id="k3"></label><label>Customer rekomen (sebulan)<input type="number" min="0" id="rek"></label><label>Calling (sebulan)<input type="number" min="0" id="call"></label></div>
 <div class="card"> HIT BONUS BULAN INI<div id="total"></div><table id="pecah"></table></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -201,20 +201,19 @@ const kunciHari=i=>$("outlet").value+"|"+$("bln").value+"-"+String(i).padStart(2
 const kunciBulan=()=>$("outlet").value+"|m";
 function isi(){
   $("harian").innerHTML="<tr><th>Hari</th>"+MEDAN.map(x=>`<th>${x[1]}</th>`).join("")+"</tr>"+Array.from({length:jumHari()},(_,i)=>{const h=bulan[kunciHari(i+1)]||{};return `<tr class="${kunciHari(i+1).endsWith(iso.slice(0,10))?"kini":""}"><td>${i+1}</td>`+MEDAN.map(([k,t])=>`<td><input class="sel" type="number" min="0" step="any" data-h="${i+1}" data-k="${k}" aria-label="${t} ${i+1}" value="${k in h?num(h[k]):""}"></td>`).join("")+"</tr>"}).join("")+'<tr id="jum"></tr>';
-  const b=bulan[kunciBulan()]||{};$("k3").value=b.k3??"";$("rek").value=b.rek??"";$("call").value=b.call??"";$("cara").value=b.cara??"1";
+  const b=bulan[kunciBulan()]||{};$("k3").value=b.k3??"";$("rek").value=b.rek??"";$("call").value=b.call??"";
 }
 function kira(){
   const hari=Array.from({length:jumHari()},(_,i)=>bulan[kunciHari(i+1)]||{});
   const T={};MEDAN.forEach(([k])=>T[k]=hari.reduce((j,h)=>j+num(h[k]),0));
   $("jum").innerHTML="<th>Total</th>"+MEDAN.map(([k])=>`<th>${fmt(T[k])}</th>`).join("");
-  const b=bulan[kunciBulan()]||{},sekali=$("cara").value==="1";
+  const b=bulan[kunciBulan()]||{};
   T.k3=num(b.k3);
-  const tahap=[[500,60],[400,30],[300,20]],kiraan=[0,0,0];
+  const tahap=[[450,20],[350,10],[250,5]],kiraan=[0,0,0];
   let aktif=0;
   hari.forEach(h=>{const r=num(h.res),i=tahap.findIndex(x=>r>=x[0]);if(i>=0)kiraan[i]++;if(num(h.a)>=100)aktif++});
-  let baki=0,resit=0;
-  tahap.forEach(([had,rm],i)=>{baki+=kiraan[i];const n=Math.floor(baki/5);if(n&&!(sekali&&resit)){resit+=(sekali?1:n)*rm}baki%=sekali?1e9:5});
-  const baris=[["Resit 1x5 hari",tahap.map((x,i)=>x[0]+": "+kiraan[i]+" hari").join(", "),resit],["Active",aktif+" / "+hari.length+" hari capai 100",aktif===hari.length?100:0]];
+  const resit=tahap.reduce((j,x,i)=>j+kiraan[i]*x[1],0);
+  const baris=[["Resit harian",tahap.map((x,i)=>x[0]+": "+kiraan[i]+" hari × RM"+x[1]).join(", "),resit],["Active",aktif+" / "+hari.length+" hari capai 100",aktif===hari.length?100:0]];
   TIER.forEach(([k,t,l])=>{const c=l.filter(x=>T[k]>=x[0]).pop(),n=l.find(x=>T[k]<x[0]);baris.push([t,fmt(T[k])+(n?", kurang "+fmt(n[0]-T[k])+" untuk RM"+fmt(n[1]):", sasaran penuh"),c?c[1]:0])});
   baris.push(["Rekomen",num(b.rek)+" customer × RM3",num(b.rek)*3]);
   baris.push(["Calling",fmt(num(b.call))+" calling × RM2",num(b.call)*2]);
@@ -224,10 +223,9 @@ function kira(){
 async function tukarBulan(){try{await muat()}catch(e){$("status").textContent="Gagal memuat data. Pilih bulan semula."}}
 $("app").addEventListener("input",e=>{
   const x=e.target;let key,f;
-  if(x.dataset.h){key=kunciHari(x.dataset.h);f=x.dataset.k}else if(["k3","rek","call","cara"].includes(x.id)){key=kunciBulan();f=x.id}else return;
+  if(x.dataset.h){key=kunciHari(x.dataset.h);f=x.dataset.k}else if(["k3","rek","call"].includes(x.id)){key=kunciBulan();f=x.id}else return;
   const h=bulan[key]||(bulan[key]={});
   if(x.value==="")delete h[f];else h[f]=num(x.value);
-  if(f==="cara")h[f]=x.value;
   kira();$("status").textContent="Menyimpan…";
   kotor=[laluan(),bulan];clearTimeout(masa);masa=setTimeout(hantar,300);
 });
