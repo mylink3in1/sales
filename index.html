@@ -134,6 +134,7 @@ input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
  .theme-control{width:100%;justify-content:flex-start}
  .theme-control select{flex:1}
 }
+#app .minus{color:#ff2d2d!important;font-weight:800}
 </style>
 
 </head>
@@ -219,6 +220,8 @@ function kira(){
   baris.push(["Calling",fmt(num(b.call))+" calling × RM2",num(b.call)*2]);
   $("total").textContent="RM "+fmt(baris.reduce((j,x)=>j+x[2],0));
   $("pecah").innerHTML=baris.map(x=>`<tr class="${x[2]?"ok":""}"><th>${x[0]}</th><td>${x[1]}</td><td>RM ${fmt(x[2])}</td></tr>`).join("");
+  document.querySelectorAll('#app input[type="number"]').forEach(x=>x.classList.toggle("minus",num(x.value)<0));
+  document.querySelectorAll("#jum th,#pecah td,#total").forEach(x=>x.classList.toggle("minus",/(^|\s)-\d/.test(x.textContent)));
 }
 async function tukarBulan(){try{await muat()}catch(e){$("status").textContent="Gagal memuat data. Pilih bulan semula."}}
 $("app").addEventListener("input",e=>{
