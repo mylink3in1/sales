@@ -135,6 +135,14 @@ input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
  .theme-control select{flex:1}
 }
 #app .minus{color:#ff2d2d!important;font-weight:800}
+/* Logo ID mengkilap + teks berjalan */
+.wrap{grid-template-columns:minmax(0,1fr)}.jalan{contain:inline-size}
+#app #nama{--k:color-mix(in srgb,var(--gold) 50%,#fff);background:linear-gradient(110deg,var(--k) 35%,#fff 50%,var(--k) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 3s linear infinite}
+.jalan{flex:0 0 100%;min-width:0;overflow:hidden;white-space:nowrap;background:#ffffff17;border-radius:12px;padding:10px 0;font-weight:700;font-size:16px}
+.jalan span{display:inline-block;padding-left:100%;animation:jalan 75s linear infinite}
+.jalan:hover span{animation-play-state:paused}
+@keyframes kilau{from{background-position:120% 0}to{background-position:-30% 0}}
+@keyframes jalan{to{transform:translateX(-100%)}}
 </style>
 
 </head>
@@ -147,7 +155,7 @@ input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
 <p id="msg" role="alert"></p>
 </form>
 <div id="app" class="wrap" hidden>
-<div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><label class="theme-control"> <select id="tema" aria-label="Pilihan warna tema"><option value="original">TEMA1 </option><option value="onepiece">TEMA2</option><option value="doraemon">TEMA3</option><option value="dragonball">TEMA4</option><option value="shinchan">TEMA5</option><option value="naruto">TEMA6</option><option value="frieren">TEMA7</option><option value="jujutsu">TEMA8</option></select></label><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span></div>
+<div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><label class="theme-control"> <select id="tema" aria-label="Pilihan warna tema"><option value="original">TEMA1 </option><option value="onepiece">TEMA2</option><option value="doraemon">TEMA3</option><option value="dragonball">TEMA4</option><option value="shinchan">TEMA5</option><option value="naruto">TEMA6</option><option value="frieren">TEMA7</option><option value="jujutsu">TEMA8</option></select></label><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span><div class="jalan"><span id="teks"></span></div></div>
 <div class="card"><h2>DAILY REPORT  </h2><table id="harian"></table></div>
 <div class="card grid"><label>Sales 3 kilang (sebulan)<input id="k3" readonly><small id="k3info"></small></label><label>Customer rekomen (sebulan)<input type="number" min="0" id="rek"></label><label>Calling (sebulan)<input type="number" min="0" id="call"></label></div>
 <div class="card"> HIT BONUS BULAN INI<div id="total"></div><table id="pecah"></table></div>
@@ -157,6 +165,21 @@ input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const $=id=>document.getElementById(id),enc=new TextEncoder();
+// ====== TULIS KATA-KATA ANDA DI SINI (di antara tanda petik) ======
+const TEKS=`🔥 SEMANGAT PEJUANG RINGGIT! 🔥
+💪 TEAM 5G-V1 | TEAM 5G-V2 | TEAM 8G-V3
+
+JANGAN PERNAH MENYERAH!
+SETIAP USAHA ADA HASILNYA, SETIAP PERJUANGAN ADA GANJARANNYA!
+TERUS GAS, TERUS KEJAR TARGET, BUKTIKAN KITA MAMPU! 🚀
+
+🎯 TARGET REWARD:
+🏆 HIT 900K = RM 200
+👑 HIT 1M = RM 300
+
+🔥 BUKAN SEKADAR MENGEJAR ANGKA, TAPI MEMBUKTIKAN KEMAMPUAN!
+SATU TEAM, SATU SEMANGAT, SATU TUJUAN!`;
+$("teks").textContent=TEKS.split(/\n+/).join("   ✦   ");
 const MEDAN=[["dep","Deposit"],["res","Resit"],["foc","FOC"],["s","Sales"],["a","Active"],["balik","In back"],["depb","Deposit in back"],["g","Sales group"]];
 const TIER=[["s","Total sales",[[50000,350],[80000,800],[90000,1200],[120000,1500],[150000,2000]]],["g","Sales group",[[300000,100],[350000,200],[400000,350],[500000,400],[600000,500]]],["k3","3 kilang",[[900000,200],[1000000,300]]],["dep","Deposit",[[400000,50]]],["balik","In back",[[100,50],[200,100],[300,200]]]];
 let db,akar,nama,kunci,bulan={},masa,antri=Promise.resolve(),kotor=null;
