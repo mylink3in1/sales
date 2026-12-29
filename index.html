@@ -64,79 +64,6 @@ table{font-variant-numeric:tabular-nums}
 input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
 @media(max-width:600px){.row h1{width:100%}.card{padding:16px}.sel{width:80px}}
 </style>
-
-<style>
-/* Pilihan palet warna sahaja — tiada imej atau karakter ditambah. */
-:root{
-  --page-glow:#2a3f8733;
-  --row-bg:linear-gradient(125deg,#0f1630,#223269 60%,#31499a);
-  --total-bg:radial-gradient(500px 220px at 90% 0,#d8ab5040,transparent),linear-gradient(135deg,#0f1630,#263873);
-  --table-head:#17234d;
-  --theme-focus:var(--gold);
-}
-body{background:radial-gradient(1200px 500px at 50% -10%,var(--page-glow),transparent),var(--bg)}
-.row{background:var(--row-bg)}
-.card:has(#total){background:var(--total-bg)}
-#harian tr:first-child th{background:var(--table-head)}
-input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
-.theme-control{display:flex;align-items:center;gap:6px;color:#eeebeb;font-size:12px;font-weight:700;white-space:nowrap}
-.theme-control select{min-width:128px;cursor:pointer}
-:root[data-palette="onepiece"]{
- --bg:#eaf4f8;--card:#fff;--ink:#102c43;--line:#c8dce7;--main:#176b9a;--on:#fff;
- --gold:#e34b3b;--soft:#eff7fb;--aktif:#ffe5df;--muda:#547286;
- --page-glow:#1689bd38;--row-bg:linear-gradient(125deg,#073b5b,#126b91 62%,#d94a3c);
- --total-bg:radial-gradient(500px 220px at 90% 0,#e34b3b40,transparent),linear-gradient(135deg,#073b5b,#176b9a);
- --table-head:#073b5b;--theme-focus:#e34b3b
-}
-:root[data-palette="doraemon"]{
- --bg:#eaf5ff;--card:#fff;--ink:#123b68;--line:#c8def5;--main:#1684d8;--on:#fff;
- --gold:#e94355;--soft:#f1f8ff;--aktif:#ffe8eb;--muda:#54799e;
- --page-glow:#1684d838;--row-bg:linear-gradient(125deg,#0756a3,#1684d8 65%,#55b9ef);
- --total-bg:radial-gradient(500px 220px at 90% 0,#e9435540,transparent),linear-gradient(135deg,#0756a3,#1684d8);
- --table-head:#0756a3;--theme-focus:#e94355
-}
-:root[data-palette="dragonball"]{
- --bg:#fff4e8;--card:#fff;--ink:#482a16;--line:#f0d4b7;--main:#e87518;--on:#fff;
- --gold:#f4b52c;--soft:#fff8ef;--aktif:#ffedc7;--muda:#9a6843;
- --page-glow:#ef8a2738;--row-bg:linear-gradient(125deg,#8f310d,#df6415 62%,#f2ad27);
- --total-bg:radial-gradient(500px 220px at 90% 0,#f4b52c55,transparent),linear-gradient(135deg,#8f310d,#df6415);
- --table-head:#8f310d;--theme-focus:#f4b52c
-}
-:root[data-palette="shinchan"]{
- --bg:#fff0ef;--card:#fff;--ink:#421c22;--line:#f1cbd0;--main:#d9364b;--on:#fff;
- --gold:#f2bd35;--soft:#fff6f5;--aktif:#fff0c9;--muda:#98616a;
- --page-glow:#e43d5338;--row-bg:linear-gradient(125deg,#7d1528,#c6283d 62%,#ed6b48);
- --total-bg:radial-gradient(500px 220px at 90% 0,#f2bd3550,transparent),linear-gradient(135deg,#7d1528,#c6283d);
- --table-head:#7d1528;--theme-focus:#f2bd35
-}
-:root[data-palette="naruto"]{
- --bg:#fff3e9;--card:#fff;--ink:#382317;--line:#eed3bf;--main:#e56b19;--on:#fff;
- --gold:#252b36;--soft:#fff8f1;--aktif:#ffe6d2;--muda:#916c55;
- --page-glow:#ed791f38;--row-bg:linear-gradient(125deg,#29232a,#a94416 58%,#ed791f);
- --total-bg:radial-gradient(500px 220px at 90% 0,#252b3640,transparent),linear-gradient(135deg,#29232a,#a94416);
- --table-head:#29232a;--theme-focus:#ed791f
-}
-:root[data-palette="frieren"]{
- --bg:#f2f0fb;--card:#fff;--ink:#292746;--line:#dcd8f0;--main:#7772bd;--on:#fff;
- --gold:#a9a5e8;--soft:#f8f7ff;--aktif:#eeebff;--muda:#777394;
- --page-glow:#9189d838;--row-bg:linear-gradient(125deg,#34345e,#6667a8 62%,#a8a3dc);
- --total-bg:radial-gradient(500px 220px at 90% 0,#a9a5e850,transparent),linear-gradient(135deg,#34345e,#6667a8);
- --table-head:#34345e;--theme-focus:#a9a5e8
-}
-:root[data-palette="jujutsu"]{
- --bg:#f0edf8;--card:#fff;--ink:#211a35;--line:#d8cfea;--main:#7043a8;--on:#fff;
- --gold:#b18ae8;--soft:#f7f3fc;--aktif:#eee3fb;--muda:#75658d;
- --page-glow:#7742b638;--row-bg:linear-gradient(125deg,#171326,#40256b 58%,#7542a8);
- --total-bg:radial-gradient(500px 220px at 90% 0,#b18ae850,transparent),linear-gradient(135deg,#171326,#40256b);
- --table-head:#171326;--theme-focus:#b18ae8
-}
-@media(max-width:600px){
- .theme-control{width:100%;justify-content:flex-start}
- .theme-control select{flex:1}
-}
-#app .minus{color:#ff2d2d!important;font-weight:800}
-</style>
-
 </head>
 <body>
 <form id="login" class="card">
@@ -147,9 +74,9 @@ input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
 <p id="msg" role="alert"></p>
 </form>
 <div id="app" class="wrap" hidden>
-<div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><label class="theme-control"> <select id="tema" aria-label="Pilihan warna tema"><option value="original">TEMA1 </option><option value="onepiece">TEMA2</option><option value="doraemon">TEMA3</option><option value="dragonball">TEMA4</option><option value="shinchan">TEMA5</option><option value="naruto">TEMA6</option><option value="frieren">TEMA7</option><option value="jujutsu">TEMA8</option></select></label><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span></div>
+<div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span></div>
 <div class="card"><h2>DAILY REPORT  </h2><table id="harian"></table></div>
-<div class="card grid"><label>Sales 3 kilang (sebulan)<input type="number" min="0" id="k3"></label><label>Customer rekomen (sebulan)<input type="number" min="0" id="rek"></label><label>Calling (sebulan)<input type="number" min="0" id="call"></label></div>
+<div class="card grid"><label>Sales 3 kilang (sebulan)<input type="number" min="0" id="k3"></label><label>Customer rekomen (sebulan)<input type="number" min="0" id="rek"></label><label>Calling (sebulan)<input type="number" min="0" id="call"></label><label>Bonus resit 5 hari<select id="cara"><option value="1">Sekali sebulan</option><option value="0">Setiap 5 hari (berulang)</option></select></label></div>
 <div class="card"> HIT BONUS BULAN INI<div id="total"></div><table id="pecah"></table></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -169,16 +96,40 @@ async function ambil(path){
   if(!s.exists&&s.metadata&&s.metadata.fromCache)throw new Error("offline");
   return s.exists?s.data():null;
 }
-const RALAT={"auth/email-already-in-use":"ID sudah dipakai.","auth/invalid-credential":"ID atau password salah.","auth/invalid-email":"ID tidak sah.","auth/weak-password":"Password terlalu pendek.","auth/network-request-failed":"Tiada sambungan internet.","auth/too-many-requests":"Terlalu banyak cubaan. Tunggu sebentar."};
+const RALAT={"auth/email-already-in-use":"ID sudah dipakai.","auth/invalid-credential":"ID atau password salah.","auth/invalid-email":"ID tidak sah.","auth/weak-password":"Password terlalu pendek.","auth/network-request-failed":"Tiada sambungan internet.","sesi":"Akaun ini sedang digunakan di PC lain. Log keluar di PC itu dahulu, atau tunggu 3 minit selepas ditutup.","auth/too-many-requests":"Terlalu banyak cubaan. Tunggu sebentar."};
+// Satu akaun satu PC
+let peranti,denyut;
+try{peranti=localStorage.getItem("peranti")}catch(e){}
+if(!peranti){peranti=Date.now().toString(36)+Math.random().toString(36).slice(2);try{localStorage.setItem("peranti",peranti)}catch(e){}}
+const HAD=180000;
+async function sesi(baru){
+  const jam=db.doc(akar+"_jam_"+peranti),r=db.doc(akar+"_sesi");
+  await jam.set({t:firebase.firestore.FieldValue.serverTimestamp()});
+  const now=(await jam.get({source:"server"})).data().t.toMillis();
+  await db.runTransaction(async t=>{
+    const d=(await t.get(r)).data();
+    if(d&&d.id!==peranti&&(!baru||(d.id&&now-d.masa<HAD)))throw{code:"sesi"};
+    t.set(r,{id:peranti,masa:now});
+  });
+}
+async function semak(){
+  if($("app").hidden)return;
+  try{await sesi(false)}catch(e){
+    if(e.code!=="sesi")return;
+    clearTimeout(masa);kotor=null;
+    pesan("Akaun ini sudah dibuka di PC lain. Sila login semula.");auth.signOut();
+  }
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)semak()});
 const akaun=()=>{const v=$("email").value.trim().toLowerCase();return v.includes("@")?v:v+"@sales-report-4e127.firebaseapp.com"};
 const pesan=t=>$("msg").textContent=t,gagal=e=>pesan(RALAT[e.code]||"Gagal: "+(e.code||e.message));
 $("login").onsubmit=e=>{e.preventDefault();pesan("Menyambung…");auth.signInWithEmailAndPassword(akaun(),$("pwd").value).catch(gagal)};
 auth.onAuthStateChanged(async u=>{
-  if(!u){bulan={};$("app").hidden=true;$("login").hidden=false;return}
+  if(!u){clearInterval(denyut);bulan={};$("app").hidden=true;$("login").hidden=false;return}
   akar="users/"+u.uid+"/bulan/";
   $("nama").textContent=u.email.split("@")[0].toUpperCase();
-  try{await muat();$("login").reset();pesan("");$("login").hidden=true;$("app").hidden=false}
-  catch(e){gagal(e)}
+  try{await sesi(true);await muat();$("login").reset();pesan("");$("login").hidden=true;$("app").hidden=false;clearInterval(denyut);denyut=setInterval(semak,30000)}
+  catch(e){gagal(e);if(e.code==="sesi")auth.signOut()}
 });
 const kini=new Date(),iso=new Date(kini-kini.getTimezoneOffset()*6e4).toISOString();
 $("bln").value=iso.slice(0,7);
@@ -202,33 +153,33 @@ const kunciHari=i=>$("outlet").value+"|"+$("bln").value+"-"+String(i).padStart(2
 const kunciBulan=()=>$("outlet").value+"|m";
 function isi(){
   $("harian").innerHTML="<tr><th>Hari</th>"+MEDAN.map(x=>`<th>${x[1]}</th>`).join("")+"</tr>"+Array.from({length:jumHari()},(_,i)=>{const h=bulan[kunciHari(i+1)]||{};return `<tr class="${kunciHari(i+1).endsWith(iso.slice(0,10))?"kini":""}"><td>${i+1}</td>`+MEDAN.map(([k,t])=>`<td><input class="sel" type="number" min="0" step="any" data-h="${i+1}" data-k="${k}" aria-label="${t} ${i+1}" value="${k in h?num(h[k]):""}"></td>`).join("")+"</tr>"}).join("")+'<tr id="jum"></tr>';
-  const b=bulan[kunciBulan()]||{};$("k3").value=b.k3??"";$("rek").value=b.rek??"";$("call").value=b.call??"";
+  const b=bulan[kunciBulan()]||{};$("k3").value=b.k3??"";$("rek").value=b.rek??"";$("call").value=b.call??"";$("cara").value=b.cara??"1";
 }
 function kira(){
   const hari=Array.from({length:jumHari()},(_,i)=>bulan[kunciHari(i+1)]||{});
   const T={};MEDAN.forEach(([k])=>T[k]=hari.reduce((j,h)=>j+num(h[k]),0));
   $("jum").innerHTML="<th>Total</th>"+MEDAN.map(([k])=>`<th>${fmt(T[k])}</th>`).join("");
-  const b=bulan[kunciBulan()]||{};
+  const b=bulan[kunciBulan()]||{},sekali=$("cara").value==="1";
   T.k3=num(b.k3);
-  const tahap=[[450,20],[350,10],[250,5]],kiraan=[0,0,0];
+  const tahap=[[500,60],[400,30],[300,20]],kiraan=[0,0,0];
   let aktif=0;
   hari.forEach(h=>{const r=num(h.res),i=tahap.findIndex(x=>r>=x[0]);if(i>=0)kiraan[i]++;if(num(h.a)>=100)aktif++});
-  const resit=tahap.reduce((j,x,i)=>j+kiraan[i]*x[1],0);
-  const baris=[["Resit harian",tahap.map((x,i)=>x[0]+": "+kiraan[i]+" hari × RM"+x[1]).join(", "),resit],["Active",aktif+" / "+hari.length+" hari capai 100",aktif===hari.length?100:0]];
+  let baki=0,resit=0;
+  tahap.forEach(([had,rm],i)=>{baki+=kiraan[i];const n=Math.floor(baki/5);if(n&&!(sekali&&resit)){resit+=(sekali?1:n)*rm}baki%=sekali?1e9:5});
+  const baris=[["Resit 5 hari",tahap.map((x,i)=>x[0]+": "+kiraan[i]+" hari").join(", "),resit],["Active",aktif+" / "+hari.length+" hari capai 100",aktif===hari.length?100:0]];
   TIER.forEach(([k,t,l])=>{const c=l.filter(x=>T[k]>=x[0]).pop(),n=l.find(x=>T[k]<x[0]);baris.push([t,fmt(T[k])+(n?", kurang "+fmt(n[0]-T[k])+" untuk RM"+fmt(n[1]):", sasaran penuh"),c?c[1]:0])});
-  baris.push(["Rekomen",num(b.rek)+" customer × RM3",num(b.rek)*3]);
+  baris.push(["Rekomen",num(b.rek)+" customer",num(b.rek)*3]);
   baris.push(["Calling",fmt(num(b.call))+" calling × RM2",num(b.call)*2]);
   $("total").textContent="RM "+fmt(baris.reduce((j,x)=>j+x[2],0));
   $("pecah").innerHTML=baris.map(x=>`<tr class="${x[2]?"ok":""}"><th>${x[0]}</th><td>${x[1]}</td><td>RM ${fmt(x[2])}</td></tr>`).join("");
-  document.querySelectorAll('#app input[type="number"]').forEach(x=>x.classList.toggle("minus",num(x.value)<0));
-  document.querySelectorAll("#jum th,#pecah td,#total").forEach(x=>x.classList.toggle("minus",/(^|\s)-\d/.test(x.textContent)));
 }
 async function tukarBulan(){try{await muat()}catch(e){$("status").textContent="Gagal memuat data. Pilih bulan semula."}}
 $("app").addEventListener("input",e=>{
   const x=e.target;let key,f;
-  if(x.dataset.h){key=kunciHari(x.dataset.h);f=x.dataset.k}else if(["k3","rek","call"].includes(x.id)){key=kunciBulan();f=x.id}else return;
+  if(x.dataset.h){key=kunciHari(x.dataset.h);f=x.dataset.k}else if(["k3","rek","call","cara"].includes(x.id)){key=kunciBulan();f=x.id}else return;
   const h=bulan[key]||(bulan[key]={});
   if(x.value==="")delete h[f];else h[f]=num(x.value);
+  if(f==="cara")h[f]=x.value;
   kira();$("status").textContent="Menyimpan…";
   kotor=[laluan(),bulan];clearTimeout(masa);masa=setTimeout(hantar,300);
 });
@@ -238,8 +189,7 @@ $("harian").onkeydown=e=>{
 };
 $("outlet").onchange=()=>{isi();kira()};
 $("bln").onchange=()=>{if(!$("bln").value)return;hantar();tukarBulan()};
-$("tema").onchange=()=>{const v=$("tema").value;if(v==="original")delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=v};
-$("keluar").onclick=async()=>{await hantar();await auth.signOut()};
+$("keluar").onclick=async()=>{await hantar();clearInterval(denyut);try{await db.doc(akar+"_sesi").set({id:"",masa:0})}catch(e){}await auth.signOut()};
 </script>
 </body>
 </html>
