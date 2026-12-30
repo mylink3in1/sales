@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Sales Report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:#eef1f8;color:#111936}
+.card{background:#fff;border-radius:14px;padding:14px;margin:0 auto 12px;max-width:1100px}
+h1,h2{margin:0 0 10px;font-size:20px}input,button{font:inherit;padding:8px 10px;border:1px solid #c8cfe0;border-radius:8px}
+button{background:#223269;color:#fff;cursor:pointer}#login{max-width:340px}#login input,#login button{width:100%;margin-top:8px}
+.geser{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{border-bottom:1px solid #e3e7f0;padding:7px 10px;text-align:right}th:first-child,td:first-child{text-align:left}
+tfoot th,thead th{background:#f3f5fb}[hidden]{display:none!important}
+</style></head><body>
+<form id="login" class="card"><h1>Admin Sales Report</h1>
+<input id="email" placeholder="ID admin" autocomplete="username" required>
+<input id="pwd" type="password" placeholder="Password" autocomplete="current-password" required>
+<button>Masuk</button><p id="msg" role="alert"></p></form>
+<div id="app" hidden>
+<div class="card"><h1>Admin Sales Report</h1><input type="month" id="bln" aria-label="Bulan"> <button id="muat" type="button">Muat semula</button> <button id="keluar" type="button">Log keluar</button> <span id="status" role="status"></span></div>
+<div class="card"><h2>Semua ID</h2><p>Klik butang ID untuk lihat report harian.</p><div class="geser"><table id="ringkas"></table></div></div>
+<div class="card" id="kad" hidden><h2 id="tajuk"></h2><div class="geser"><table id="harian"></table></div></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $=id=>document.getElementById(id),num=x=>parseFloat(x)||0,fmt=x=>x.toLocaleString("en-MY");
+const DOMAIN="@sales-report-4e127.firebaseapp.com",ADMIN="admin"+DOMAIN;
+const MEDAN=[["dep","Deposit"],["res","Resit"],["foc","FOC"],["s","Sales"],["a","Active"],["balik","In back"],["depb","Deposit in back"],["g","Sales group"]];
+// nama app "admin" supaya login admin tidak mengganggu login index.html
+const app=firebase.initializeApp({apiKey:"AIzaSyD44_bSqSxdlt_JPJ9EVesd4Is-cY9t83s",authDomain:"sales-report-4e127.firebaseapp.com",projectId:"sales-report-4e127",appId:"1:1083108712513:web:0fe8f785ea7b957e28e6c0"},"admin");
+const auth=app.auth(),db=app.firestore();
+const kini=new Date();$("bln").value=new Date(kini-kini.getTimezoneOffset()*6e4).toISOString().slice(0,7);
+const sel=(tag,teks)=>{const e=document.createElement(tag);e.textContent=teks;return e};
+function baris(induk,tag,isi){const tr=document.createElement("tr");isi.forEach(v=>{const c=document.createElement(tag);v instanceof Node?c.append(v):c.textContent=v;tr.append(c)});induk.append(tr)}
+function jadual(id,kepala,rows,kaki){
+  const t=$(id),h=sel("thead",""),b=sel("tbody",""),f=sel("tfoot","");t.textContent="";
+  baris(h,"th",kepala);rows.forEach(r=>baris(b,"td",r));baris(f,"th",kaki);t.append(h,b,f);
+}
+function tunjuk(u){
+  const [y,m]=$("bln").value.split("-"),n=new Date(y,m,0).getDate();
+  const rows=Array.from({length:n},(_,i)=>{const h=u.hari[i+1]||{};return [i+1,...MEDAN.map(([k])=>k in h?fmt(num(h[k])):"")]});
+  jadual("harian",["Hari",...MEDAN.map(x=>x[1])],rows,["Total",...MEDAN.map(([k])=>fmt(u.T[k]))]);
+  $("tajuk").textContent="Report "+u.id+" ("+$("bln").value+") · Rekomen: "+u.rek+" · Calling: "+u.call;
+  $("kad").hidden=false;$("kad").scrollIntoView();
+}
+async function muat(){
+  const bln=$("bln").value;if(!bln)return;
+  $("status").textContent="Memuat…";$("kad").hidden=true;$("ringkas").textContent="";
+  try{
+    const q=await db.collectionGroup("bulan").get();
+    if(bln!==$("bln").value)return;
+    const nama={},data=[];
+    q.forEach(d=>{const uid=d.ref.parent.parent.id;if(d.id==="_nama")nama[uid]=String(d.data().id).toUpperCase();else if(d.id===bln)data.push([uid,d.data()])});
+    const senarai=data.map(([uid,d])=>{
+      const u={id:nama[uid]||"UID "+uid.slice(0,6),hari:{},rek:0,call:0,T:{}};
+      Object.entries(JSON.parse(d.json)).forEach(([k,h])=>{
+        const t=k.split("|")[1];
+        if(t==="m"){u.rek+=num(h.rek);u.call+=num(h.call);return}
+        if(!t.startsWith(bln))return;
+        const x=u.hari[+t.slice(8)]={...h};
+        ["dep","res"].forEach(f=>{if(f+"2" in x)x[f]=num(x[f])+num(x[f+"2"])});
+      });
+      MEDAN.forEach(([k])=>u.T[k]=Object.values(u.hari).reduce((j,h)=>j+num(h[k]),0));
+      return u;
+    }).sort((a,b)=>a.id.localeCompare(b.id));
+    const jum=f=>fmt(senarai.reduce((j,u)=>j+f(u),0));
+    jadual("ringkas",["ID",...MEDAN.map(x=>x[1]),"Rekomen","Calling"],
+      senarai.map(u=>{const b=sel("button",u.id);b.type="button";b.onclick=()=>tunjuk(u);return [b,...MEDAN.map(([k])=>fmt(u.T[k])),fmt(u.rek),fmt(u.call)]}),
+      ["Total",...MEDAN.map(([k])=>jum(u=>u.T[k])),jum(u=>u.rek),jum(u=>u.call)]);
+    $("status").textContent=senarai.length+" ID ada data";
+  }catch(e){$("status").textContent=e.code==="permission-denied"?"Tiada akses. Semak Firestore Rules.":"Gagal memuat: "+(e.code||e.message)}
+}
+$("login").onsubmit=e=>{e.preventDefault();$("msg").textContent="Menyambung…";const v=$("email").value.trim().toLowerCase();
+  auth.signInWithEmailAndPassword(v.includes("@")?v:v+DOMAIN,$("pwd").value).catch(()=>$("msg").textContent="ID atau password salah, atau tiada internet.")};
+auth.onAuthStateChanged(u=>{
+  if(u&&u.email!==ADMIN){auth.signOut().then(()=>$("msg").textContent="Akaun ini bukan admin.");return}
+  $("login").hidden=!!u;$("app").hidden=!u;
+  if(u){$("login").reset();$("msg").textContent="";muat()}else{$("ringkas").textContent="";$("harian").textContent="";$("kad").hidden=true}
+});
+$("bln").onchange=muat;$("muat").onclick=muat;$("keluar").onclick=()=>auth.signOut();
+</script></body></html>

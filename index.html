@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales Report</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+
+<meta name="claude:search" content="Kira bonus sales bulanan dengan login ID dan password. Isi data harian setiap outlet, lihat bonus resit harian, active, deposit, in back, calling, rekomen dan sasaran sales.">
+<style>
+:root{--bg:#eef4f2;--card:#fff;--ink:#10231f;--line:#d3e0dc;--main:#0b6b57;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1715;--card:#152421;--ink:#e6f2ef;--line:#28403a;--main:#4fd1b0;--on:#06140f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1715;--card:#152421;--ink:#e6f2ef;--line:#28403a;--main:#4fd1b0;--on:#06140f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}
+.wrap{max-width:980px;margin:auto;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;min-width:0}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;max-width:100%}
+button{background:var(--main);color:var(--on);border:0;cursor:pointer}
+#login{max-width:340px;margin:10vh auto}#login input,#login button{width:100%;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.grid input{width:100%;display:block}
+h1{font-size:19px;color:var(--main);margin:0}h2{font-size:15px;margin:0 0 8px}
+#total{font-size:30px;font-weight:700;color:var(--main)}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+.sel{width:80px;padding:4px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f3f8;--card:#fff;--ink:#111936;--line:#e4e7f0;--main:#1a2857;--on:#fff;--gold:#d8ab50;--soft:#f8f9fd;--aktif:#fff3d6;--muda:#6a728c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#090e1d;--card:#121930;--ink:#eef0f8;--line:#252e4b;--main:#e9c675;--on:#121930;--soft:#171f39;--aktif:#382d14;--muda:#9aa3bf}}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding:20px 14px;min-height:100vh;background:radial-gradient(1200px 500px at 50% -10%,#2a3f8733,transparent),var(--bg)}
+.wrap{max-width:1040px;gap:18px}
+.card{border-radius:20px;box-shadow:0 1px 2px #11193614,0 18px 40px -24px #11193673;padding:20px}
+input,select,button{border-radius:12px;padding:10px 12px;transition:border-color .15s,background .15s,filter .15s}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button{font-weight:600;padding:11px 20px}button:hover{filter:brightness(1.12)}
+h2{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--muda)}
+#login{max-width:380px;margin:12vh auto;padding:36px 30px;border-top:6px solid var(--gold);text-align:center}
+#login h1{font-size:28px;font-weight:800;margin-bottom:18px}
+#login input,#login button{margin-top:12px;padding:13px 14px}
+#masuk{background:linear-gradient(135deg,#17234d,#32489a);color:#fff}
+.row{background:linear-gradient(125deg,#0f1630,#223269 60%,#31499a);color:#fff;border-radius:20px;padding:20px 22px;border-bottom:4px solid var(--gold);box-shadow:0 18px 36px -22px #111936}
+.row h1{margin-right:auto;font-size:30px;font-weight:800;letter-spacing:.04em;color:#f2d28a}
+.row>b{display:none}.row input,.row button{background:#ffffff17;color:#fff;border:1px solid #ffffff38;color-scheme:dark}
+.card.grid{gap:16px}.grid label{font-weight:600;font-size:13px;color:var(--muda)}.grid input,.grid select{width:100%;margin-top:6px;color:var(--ink);font-size:15px}
+.card:has(#total){background:radial-gradient(500px 220px at 90% 0,#d8ab5040,transparent),linear-gradient(135deg,#0f1630,#263873);color:#fff;border:1px solid #d8ab5099;font-weight:600;letter-spacing:.04em}
+#total{font-size:clamp(38px,8vw,56px);font-weight:800;color:#f2d28a;margin:6px 0 14px;letter-spacing:0}
+#pecah{font-weight:500;letter-spacing:0}#pecah th,#pecah td{border-color:#ffffff1c;padding:11px 8px;white-space:normal}
+#pecah td:last-child{text-align:right;white-space:nowrap;font-weight:800}
+#pecah tr.ok th,#pecah tr.ok td:last-child{color:#f2d28a}
+table{font-variant-numeric:tabular-nums}
+.card:has(#harian){max-height:74vh;overflow:auto;padding:0}.card:has(#harian) h2{padding:16px 20px 10px;margin:0}
+#harian{border-collapse:separate;border-spacing:0}
+#harian td,#harian th{text-align:center;padding:4px 6px}
+#harian tr:first-child th{position:sticky;top:0;z-index:2;background:#17234d;color:#fff;padding:13px 8px;font-size:12px;font-weight:600}
+#harian tr:nth-child(odd) td{background:var(--soft)}#harian tr:nth-child(even) td{background:var(--card)}
+#harian td:nth-child(6){background:var(--aktif)!important}
+#harian td:first-child{position:sticky;left:0;z-index:1;font-weight:800;color:var(--muda)}
+#harian tr:focus-within td{box-shadow:inset 0 -2px var(--gold)}
+#harian tr.kini td:first-child{background:var(--gold);color:#111936}
+#jum th{position:sticky;bottom:0;z-index:2;background:linear-gradient(#e8c272,#d3a344);color:#111936;padding:12px 6px;font-weight:800}
+.sel{width:92px;background:transparent;border:1px solid transparent;text-align:center}.sel:hover{border-color:var(--line)}.sel:focus{background:var(--card)}
+input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+@media(max-width:600px){.row h1{width:100%}.card{padding:16px}.sel{width:80px}}
+</style>
+
+<style>
+/* Pilihan palet warna sahaja — tiada imej atau karakter ditambah. */
+:root{
+  --page-glow:#2a3f8733;
+  --row-bg:linear-gradient(125deg,#0f1630,#223269 60%,#31499a);
+  --total-bg:radial-gradient(500px 220px at 90% 0,#d8ab5040,transparent),linear-gradient(135deg,#0f1630,#263873);
+  --table-head:#17234d;
+  --theme-focus:var(--gold);
+}
+body{background:radial-gradient(1200px 500px at 50% -10%,var(--page-glow),transparent),var(--bg)}
+.row{background:var(--row-bg)}
+.card:has(#total){background:var(--total-bg)}
+#harian tr:first-child th{background:var(--table-head)}
+input:focus,select:focus,button:focus-visible{outline-color:var(--theme-focus)}
+.theme-control{display:flex;align-items:center;gap:6px;color:#eeebeb;font-size:12px;font-weight:700;white-space:nowrap}
+.theme-control select{min-width:128px;cursor:pointer}
+:root[data-palette="onepiece"]{
+ --bg:#eaf4f8;--card:#fff;--ink:#102c43;--line:#c8dce7;--main:#176b9a;--on:#fff;
+ --gold:#e34b3b;--soft:#eff7fb;--aktif:#ffe5df;--muda:#547286;
+ --page-glow:#1689bd38;--row-bg:linear-gradient(125deg,#073b5b,#126b91 62%,#d94a3c);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#e34b3b40,transparent),linear-gradient(135deg,#073b5b,#176b9a);
+ --table-head:#073b5b;--theme-focus:#e34b3b
+}
+:root[data-palette="doraemon"]{
+ --bg:#eaf5ff;--card:#fff;--ink:#123b68;--line:#c8def5;--main:#1684d8;--on:#fff;
+ --gold:#e94355;--soft:#f1f8ff;--aktif:#ffe8eb;--muda:#54799e;
+ --page-glow:#1684d838;--row-bg:linear-gradient(125deg,#0756a3,#1684d8 65%,#55b9ef);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#e9435540,transparent),linear-gradient(135deg,#0756a3,#1684d8);
+ --table-head:#0756a3;--theme-focus:#e94355
+}
+:root[data-palette="dragonball"]{
+ --bg:#fff4e8;--card:#fff;--ink:#482a16;--line:#f0d4b7;--main:#e87518;--on:#fff;
+ --gold:#f4b52c;--soft:#fff8ef;--aktif:#ffedc7;--muda:#9a6843;
+ --page-glow:#ef8a2738;--row-bg:linear-gradient(125deg,#8f310d,#df6415 62%,#f2ad27);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#f4b52c55,transparent),linear-gradient(135deg,#8f310d,#df6415);
+ --table-head:#8f310d;--theme-focus:#f4b52c
+}
+:root[data-palette="shinchan"]{
+ --bg:#fff0ef;--card:#fff;--ink:#421c22;--line:#f1cbd0;--main:#d9364b;--on:#fff;
+ --gold:#f2bd35;--soft:#fff6f5;--aktif:#fff0c9;--muda:#98616a;
+ --page-glow:#e43d5338;--row-bg:linear-gradient(125deg,#7d1528,#c6283d 62%,#ed6b48);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#f2bd3550,transparent),linear-gradient(135deg,#7d1528,#c6283d);
+ --table-head:#7d1528;--theme-focus:#f2bd35
+}
+:root[data-palette="naruto"]{
+ --bg:#fff3e9;--card:#fff;--ink:#382317;--line:#eed3bf;--main:#e56b19;--on:#fff;
+ --gold:#252b36;--soft:#fff8f1;--aktif:#ffe6d2;--muda:#916c55;
+ --page-glow:#ed791f38;--row-bg:linear-gradient(125deg,#29232a,#a94416 58%,#ed791f);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#252b3640,transparent),linear-gradient(135deg,#29232a,#a94416);
+ --table-head:#29232a;--theme-focus:#ed791f
+}
+:root[data-palette="frieren"]{
+ --bg:#f2f0fb;--card:#fff;--ink:#292746;--line:#dcd8f0;--main:#7772bd;--on:#fff;
+ --gold:#a9a5e8;--soft:#f8f7ff;--aktif:#eeebff;--muda:#777394;
+ --page-glow:#9189d838;--row-bg:linear-gradient(125deg,#34345e,#6667a8 62%,#a8a3dc);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#a9a5e850,transparent),linear-gradient(135deg,#34345e,#6667a8);
+ --table-head:#34345e;--theme-focus:#a9a5e8
+}
+:root[data-palette="jujutsu"]{
+ --bg:#f0edf8;--card:#fff;--ink:#211a35;--line:#d8cfea;--main:#7043a8;--on:#fff;
+ --gold:#b18ae8;--soft:#f7f3fc;--aktif:#eee3fb;--muda:#75658d;
+ --page-glow:#7742b638;--row-bg:linear-gradient(125deg,#171326,#40256b 58%,#7542a8);
+ --total-bg:radial-gradient(500px 220px at 90% 0,#b18ae850,transparent),linear-gradient(135deg,#171326,#40256b);
+ --table-head:#171326;--theme-focus:#b18ae8
+}
+@media(max-width:600px){
+ .theme-control{width:100%;justify-content:flex-start}
+ .theme-control select{flex:1}
+}
+#app .minus{color:#ff2d2d!important;font-weight:800}
+/* Logo ID mengkilap + teks berjalan */
+.wrap{grid-template-columns:minmax(0,1fr)}.jalan{contain:inline-size}
+#app #nama{--k:color-mix(in srgb,var(--gold) 50%,#fff);background:linear-gradient(110deg,var(--k) 35%,#fff 50%,var(--k) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 3s linear infinite}
+.jalan{flex:0 0 100%;min-width:0;overflow:hidden;white-space:nowrap;background:#ffffff17;border-radius:12px;padding:10px 0;font-weight:700;font-size:16px}
+.jalan span{display:inline-block;padding-left:100%;animation:jalan 75s linear infinite}
+.jalan:hover span{animation-play-state:paused}
+@keyframes kilau{from{background-position:120% 0}to{background-position:-30% 0}}
+@keyframes jalan{to{transform:translateX(-100%)}}
+</style>
+
+</head>
+<body>
+<form id="login" class="card">
+<h1>Sales Report</h1>
+<input id="email" placeholder="ID" pattern="[A-Za-z0-9._@\-]{3,50}" autocomplete="username" required>
+<input id="pwd" type="password" placeholder="Password " minlength="6" autocomplete="current-password" required>
+<button id="masuk">Masuk</button>
+<p id="msg" role="alert"></p>
+</form>
+<div id="app" class="wrap" hidden>
+<div class="row"><h1 id="nama">Sales Report</h1><b>5G880/MERC</b><select id="outlet" hidden><option>5G880/MERC</option></select><label class="theme-control"> <select id="tema" aria-label="Pilihan warna tema"><option value="original">TEMA1 </option><option value="onepiece">TEMA2</option><option value="doraemon">TEMA3</option><option value="dragonball">TEMA4</option><option value="shinchan">TEMA5</option><option value="naruto">TEMA6</option><option value="frieren">TEMA7</option><option value="jujutsu">TEMA8</option></select></label><input type="month" id="bln" aria-label="Bulan"><button id="keluar">Log keluar</button><span id="status" role="status"></span><div class="jalan"><span id="teks"></span></div></div>
+<div class="card"><h2>DAILY REPORT  </h2><table id="harian"></table></div>
+<div class="card grid"><label>Sales 3 kilang (sebulan)<input id="k3" readonly><small id="k3info"></small></label><label>Customer rekomen (sebulan)<input type="number" min="0" id="rek"></label><label>Calling (sebulan)<input type="number" min="0" id="call"></label></div>
+<div class="card"> HIT BONUS BULAN INI<div id="total"></div><table id="pecah"></table></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $=id=>document.getElementById(id),enc=new TextEncoder();
+// ====== TULIS KATA-KATA ANDA DI SINI (di antara tanda petik) ======
+const TEKS=`🔥 SEMANGAT PEJUANG RINGGIT! 🔥
+💪 TEAM 5G-V1 | TEAM 5G-V2 | TEAM 8G-V3
+
+JANGAN PERNAH MENYERAH!
+SETIAP USAHA ADA HASILNYA, SETIAP PERJUANGAN ADA GANJARANNYA!
+TERUS GAS, TERUS KEJAR TARGET, BUKTIKAN KITA MAMPU! 🚀
+
+🎯 TARGET REWARD:
+🏆 HIT 900K = RM 200
+👑 HIT 1M = RM 300
+
+🔥 BUKAN SEKADAR MENGEJAR ANGKA, TAPI MEMBUKTIKAN KEMAMPUAN!
+SATU TEAM, SATU SEMANGAT, SATU TUJUAN!`;
+$("teks").textContent=TEKS.split(/\n+/).join("   ✦   ");
+const MEDAN=[["dep","Deposit"],["res","Resit"],["foc","FOC"],["s","Sales"],["a","Active"],["balik","In back"],["depb","Deposit in back"],["g","Sales group"]];
+const TIER=[["s","Total sales",[[50000,350],[80000,800],[90000,1200],[120000,1500],[150000,2000]]],["g","Sales group",[[300000,100],[350000,200],[400000,350],[500000,400],[600000,500]]],["k3","3 kilang",[[900000,200],[1000000,300]]],["dep","Deposit",[[400000,50]]],["balik","In back",[[100,50],[200,100],[300,200]]]];
+let db,akar,nama,kunci,bulan={},masa,antri=Promise.resolve(),kotor=null;
+const num=x=>parseFloat(x)||0,fmt=x=>x.toLocaleString("en-MY");
+firebase.initializeApp({apiKey:"AIzaSyD44_bSqSxdlt_JPJ9EVesd4Is-cY9t83s",authDomain:"sales-report-4e127.firebaseapp.com",projectId:"sales-report-4e127",appId:"1:1083108712513:web:0fe8f785ea7b957e28e6c0"});
+const auth=firebase.auth();db=firebase.firestore();
+const tutup=o=>({json:JSON.stringify(o)}),buka=d=>JSON.parse(d.json);
+async function ambil(path){
+  const s=await db.doc(path).get();
+  if(!s.exists&&s.metadata&&s.metadata.fromCache)throw new Error("offline");
+  return s.exists?s.data():null;
+}
+const RALAT={"auth/email-already-in-use":"ID sudah dipakai.","auth/invalid-credential":"ID atau password salah.","auth/invalid-email":"ID tidak sah.","auth/weak-password":"Password terlalu pendek.","auth/network-request-failed":"Tiada sambungan internet.","sesi":"Akaun ini sedang digunakan di PC lain. Log keluar di PC itu dahulu, atau tunggu 3 minit selepas ditutup.","auth/too-many-requests":"Terlalu banyak cubaan. Tunggu sebentar."};
+// Total sales group 3 kilang daripada 3 ketua
+const KETUA=["5g880","unicorn","5g696"];
+let saya="",kongsiData={},henti;
+function kongsi(path,o){
+  if(!KETUA.includes(saya))return;
+  const g=Object.values(o).reduce((j,h)=>j+num(h.g),0);
+  db.doc("kongsi/"+path.split("/").pop()+"/ketua/"+saya).set({g}).catch(()=>{$("status").textContent="Total ketua gagal dikongsi. Semak Firestore Rules."});
+}
+function dengar(){
+  if(henti)henti();
+  kongsiData={};
+  henti=db.collection("kongsi/"+$("bln").value+"/ketua").onSnapshot(q=>{kongsiData={};q.forEach(d=>kongsiData[d.id]=num(d.data().g));kira()},()=>{kongsiData=null;kira()});
+}
+// Satu akaun satu PC
+let peranti,denyut;
+try{peranti=localStorage.getItem("peranti")}catch(e){}
+if(!peranti){peranti=Date.now().toString(36)+Math.random().toString(36).slice(2);try{localStorage.setItem("peranti",peranti)}catch(e){}}
+const HAD=180000;
+async function sesi(baru){
+  const jam=db.doc(akar+"_jam_"+peranti),r=db.doc(akar+"_sesi");
+  await jam.set({t:firebase.firestore.FieldValue.serverTimestamp()});
+  const now=(await jam.get({source:"server"})).data().t.toMillis();
+  await db.runTransaction(async t=>{
+    const d=(await t.get(r)).data();
+    if(d&&d.id!==peranti&&(!baru||(d.id&&now-d.masa<HAD)))throw{code:"sesi"};
+    t.set(r,{id:peranti,masa:now});
+  });
+}
+async function semak(){
+  if($("app").hidden)return;
+  try{await sesi(false)}catch(e){
+    if(e.code!=="sesi")return;
+    clearTimeout(masa);kotor=null;
+    pesan("Akaun ini sudah dibuka di PC lain. Sila login semula.");auth.signOut();
+  }
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)semak()});
+const akaun=()=>{const v=$("email").value.trim().toLowerCase();return v.includes("@")?v:v+"@sales-report-4e127.firebaseapp.com"};
+const pesan=t=>$("msg").textContent=t,gagal=e=>pesan(RALAT[e.code]||"Gagal: "+(e.code||e.message));
+$("login").onsubmit=e=>{e.preventDefault();pesan("Menyambung…");auth.signInWithEmailAndPassword(akaun(),$("pwd").value).catch(gagal)};
+auth.onAuthStateChanged(async u=>{
+  if(!u){clearInterval(denyut);if(henti){henti();henti=null}saya="";bulan={};$("app").hidden=true;$("login").hidden=false;return}
+  akar="users/"+u.uid+"/bulan/";
+  saya=u.email.split("@")[0];
+  $("nama").textContent=u.email.split("@")[0].toUpperCase();
+  try{await sesi(true);await muat();$("login").reset();pesan("");$("login").hidden=true;$("app").hidden=false;clearInterval(denyut);denyut=setInterval(semak,30000)}
+  catch(e){gagal(e);if(e.code==="sesi")auth.signOut()}
+});
+const kini=new Date(),iso=new Date(kini-kini.getTimezoneOffset()*6e4).toISOString();
+$("bln").value=iso.slice(0,7);
+const laluan=()=>akar+$("bln").value;
+async function muat(){
+  await hantar();
+  $("app").inert=true;
+  const d=await ambil(laluan());bulan=d?await buka(d):{};
+  Object.values(bulan).forEach(h=>[["dep","dep2"],["res","res2"]].forEach(([a,b])=>{if(b in h){h[a]=num(h[a])+num(h[b]);delete h[b]}}));
+  $("app").inert=false;isi();kira();kongsi(laluan(),bulan);dengar();
+  db.doc(akar+"_nama").set({id:saya}).catch(()=>{});
+}
+function hantar(){
+  clearTimeout(masa);
+  if(kotor){const [path,o]=kotor;kotor=null;
+    antri=antri.then(async()=>{await db.doc(path).set(tutup(o));$("status").textContent="Disimpan";kongsi(path,o)})
+    .catch(()=>{$("status").textContent="Gagal disimpan. Semak internet dan ubah semula."})}
+  return antri;
+}
+const jumHari=()=>{const [y,m]=$("bln").value.split("-");return new Date(y,m,0).getDate()};
+const kunciHari=i=>$("outlet").value+"|"+$("bln").value+"-"+String(i).padStart(2,"0");
+const kunciBulan=()=>$("outlet").value+"|m";
+function isi(){
+  $("harian").innerHTML="<tr><th>Hari</th>"+MEDAN.map(x=>`<th>${x[1]}</th>`).join("")+"</tr>"+Array.from({length:jumHari()},(_,i)=>{const h=bulan[kunciHari(i+1)]||{};return `<tr class="${kunciHari(i+1).endsWith(iso.slice(0,10))?"kini":""}"><td>${i+1}</td>`+MEDAN.map(([k,t])=>`<td><input class="sel" type="number" min="0" step="any" data-h="${i+1}" data-k="${k}" aria-label="${t} ${i+1}" value="${k in h?num(h[k]):""}"></td>`).join("")+"</tr>"}).join("")+'<tr id="jum"></tr>';
+  const b=bulan[kunciBulan()]||{};$("rek").value=b.rek??"";$("call").value=b.call??"";
+}
+function kira(){
+  const hari=Array.from({length:jumHari()},(_,i)=>bulan[kunciHari(i+1)]||{});
+  const T={};MEDAN.forEach(([k])=>T[k]=hari.reduce((j,h)=>j+num(h[k]),0));
+  $("jum").innerHTML="<th>Total</th>"+MEDAN.map(([k])=>`<th>${fmt(T[k])}</th>`).join("");
+  const b=bulan[kunciBulan()]||{};
+  T.k3=KETUA.reduce((j,n)=>j+num((kongsiData||{})[n]),0);
+  $("k3").value=fmt(T.k3);
+  $("k3info").textContent=kongsiData?"":"Tidak dapat baca total ketua. Semak Firestore Rules.";
+  const tahap=[[450,20],[350,10],[250,5]],kiraan=[0,0,0];
+  let aktif=0;
+  hari.forEach(h=>{const r=num(h.res),i=tahap.findIndex(x=>r>=x[0]);if(i>=0)kiraan[i]++;if(num(h.a)>=100)aktif++});
+  const resit=tahap.reduce((j,x,i)=>j+kiraan[i]*x[1],0);
+  const baris=[["Resit harian",tahap.map((x,i)=>x[0]+": "+kiraan[i]+" hari × RM"+x[1]).join(", "),resit],["Active",aktif+" / "+hari.length+" hari capai 100",aktif===hari.length?100:0]];
+  TIER.forEach(([k,t,l])=>{const c=l.filter(x=>T[k]>=x[0]).pop(),n=l.find(x=>T[k]<x[0]);baris.push([t,fmt(T[k])+(n?", kurang "+fmt(n[0]-T[k])+" untuk RM"+fmt(n[1]):", sasaran penuh"),c?c[1]:0])});
+  baris.push(["Rekomen",num(b.rek)+" customer × RM3",num(b.rek)*3]);
+  baris.push(["Calling",fmt(num(b.call))+" calling × RM2",num(b.call)*2]);
+  $("total").textContent="RM "+fmt(baris.reduce((j,x)=>j+x[2],0));
+  $("pecah").innerHTML=baris.map(x=>`<tr class="${x[2]?"ok":""}"><th>${x[0]}</th><td>${x[1]}</td><td>RM ${fmt(x[2])}</td></tr>`).join("");
+  document.querySelectorAll('#app input[type="number"]').forEach(x=>x.classList.toggle("minus",num(x.value)<0));
+  document.querySelectorAll("#jum th,#pecah td,#total").forEach(x=>x.classList.toggle("minus",/(^|\s)-\d/.test(x.textContent)));
+}
+async function tukarBulan(){try{await muat()}catch(e){$("status").textContent="Gagal memuat data. Pilih bulan semula."}}
+$("app").addEventListener("input",e=>{
+  const x=e.target;let key,f;
+  if(x.dataset.h){key=kunciHari(x.dataset.h);f=x.dataset.k}else if(["rek","call"].includes(x.id)){key=kunciBulan();f=x.id}else return;
+  const h=bulan[key]||(bulan[key]={});
+  if(x.value==="")delete h[f];else h[f]=num(x.value);
+  kira();$("status").textContent="Menyimpan…";
+  kotor=[laluan(),bulan];clearTimeout(masa);masa=setTimeout(hantar,300);
+});
+$("harian").onkeydown=e=>{
+  const x=e.target,d={Enter:1,ArrowDown:1,ArrowUp:-1}[e.key];if(!d||!x.dataset.h)return;
+  e.preventDefault();document.querySelector(`[data-h="${+x.dataset.h+d}"][data-k="${x.dataset.k}"]`)?.focus();
+};
+$("outlet").onchange=()=>{isi();kira()};
+$("bln").onchange=()=>{if(!$("bln").value)return;hantar();tukarBulan()};
+$("tema").onchange=()=>{const v=$("tema").value;if(v==="original")delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=v};
+$("keluar").onclick=async()=>{await hantar();clearInterval(denyut);try{await db.doc(akar+"_sesi").set({id:"",masa:0})}catch(e){}await auth.signOut()};
+</script>
+</body>
+</html>
