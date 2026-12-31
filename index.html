@@ -210,7 +210,7 @@ function dengar(){
 let peranti,denyut;
 try{peranti=localStorage.getItem("peranti")}catch(e){}
 if(!peranti){peranti=Date.now().toString(36)+Math.random().toString(36).slice(2);try{localStorage.setItem("peranti",peranti)}catch(e){}}
-const HAD=180000;
+const HAD=360000;
 async function sesi(baru){
   const jam=db.doc(akar+"_jam_"+peranti),r=db.doc(akar+"_sesi");
   await jam.set({t:firebase.firestore.FieldValue.serverTimestamp()});
@@ -238,7 +238,7 @@ auth.onAuthStateChanged(async u=>{
   akar="users/"+u.uid+"/bulan/";
   saya=u.email.split("@")[0];
   $("nama").textContent=u.email.split("@")[0].toUpperCase();
-  try{await sesi(true);await muat();$("login").reset();pesan("");$("login").hidden=true;$("app").hidden=false;clearInterval(denyut);denyut=setInterval(semak,30000)}
+  try{await sesi(true);await muat();$("login").reset();pesan("");$("login").hidden=true;$("app").hidden=false;clearInterval(denyut);denyut=setInterval(semak,120000)}
   catch(e){gagal(e);if(e.code==="sesi")auth.signOut()}
 });
 const kini=new Date(),iso=new Date(kini-kini.getTimezoneOffset()*6e4).toISOString();
